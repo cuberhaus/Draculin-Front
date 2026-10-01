@@ -18,7 +18,6 @@ From `dracu_app/`:
 From repo root, [Dockerfile](Dockerfile) builds the web target with Flutter 3.19.6 and serves it via nginx on port 80.
 
 ## Pitfalls
-- Hackathon code — treat as frozen; avoid refactors beyond the user's request.
 - Fork of `BITS2023/Draculin-Front`; upstream is the original hackathon repo.
 - Pairs with `Draculin-Backend` (expected at `API_URL`, default port 8889).
 - Only `lib/main.dart` exists — no module split yet; the app is a single-file Flutter project.
