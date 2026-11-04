@@ -1,0 +1,686 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Roboto", sans-serif;
+      color: #ffffff;
+    }
+
+/* ---------- phone ---------- */
+    #dm-phone-clip {
+      position: absolute;
+      inset: 0;
+    }
+    #dm-phone {
+      position: absolute;
+      left: 1173px;
+      top: 78px;
+      width: 454px;
+      height: 924px;
+      border-radius: 68px;
+      background: #07070c;
+      box-shadow:
+        0 0 0 2px #2a2a40 inset,
+        0 44px 90px rgba(0, 0, 0, 0.55),
+        0 0 110px rgba(233, 30, 99, 0.16);
+    }
+    #dm-screen {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 430px;
+      height: 900px;
+      border-radius: 56px;
+      overflow: hidden;
+      background: #0f0f1a;
+    }
+    #dm-pin {
+      position: absolute;
+      left: 208px;
+      top: 9px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #000;
+      z-index: 6;
+    }
+    #dm-appbar {
+      position: absolute;
+      left: 0;
+      top: 30px;
+      width: 430px;
+      height: 62px;
+      background: #1a1a2e;
+      font-size: 25px;
+      line-height: 62px;
+      padding-left: 22px;
+      z-index: 3;
+    }
+    #dm-body {
+      position: absolute;
+      left: 0;
+      top: 92px;
+      width: 430px;
+      height: 716px;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .sc {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 430px;
+      height: 716px;
+    }
+    .subbar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 430px;
+      height: 62px;
+      background: #1a1a2e;
+      font-size: 25px;
+      line-height: 62px;
+      padding-left: 22px;
+    }
+
+    /* --- bottom navigation (Flutter "shifting" bar: only the selected label shows) --- */
+    #dm-nav {
+      position: absolute;
+      left: 0;
+      top: 808px;
+      width: 430px;
+      height: 92px;
+      background: #1a1a2e;
+      z-index: 4;
+    }
+    .ni {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      color: #f48fb1;
+    }
+    .ni svg {
+      width: 40px;
+      height: 40px;
+      fill: currentColor;
+      display: block;
+    }
+    .nl {
+      position: absolute;
+      left: 0;
+      top: 56px;
+      width: 150px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 400;
+      color: #ff4081;
+      opacity: 0;
+    }
+
+    /* --- quiz --- */
+    .q {
+      position: absolute;
+      left: 35px;
+      top: 150px;
+      width: 360px;
+      height: 210px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.25;
+      opacity: 0;
+    }
+    .qbtn {
+      position: absolute;
+      left: 165px;
+      width: 100px;
+      height: 50px;
+      border-radius: 30px;
+      text-align: center;
+      line-height: 50px;
+      font-size: 28px;
+      color: #ffffff;
+    }
+    #q-yes {
+      top: 380px;
+      background: #e91e63;
+    }
+    #q-no {
+      top: 442px;
+      background: #616161;
+    }
+    #q-res {
+      position: absolute;
+      left: 35px;
+      top: 196px;
+      width: 360px;
+      text-align: center;
+      opacity: 0;
+    }
+    #q-res .t1 {
+      font-size: 34px;
+      font-weight: 700;
+    }
+    #q-res .t2 {
+      margin-top: 16px;
+      font-size: 28px;
+      line-height: 1.28;
+      color: #2196f3;
+    }
+    #q-res .rb {
+      margin: 28px auto 0;
+      width: 190px;
+      height: 50px;
+      border-radius: 30px;
+      background: #4caf50;
+      text-align: center;
+      line-height: 50px;
+      font-size: 24px;
+      color: #ffffff;
+    }
+
+    /* --- vision --- */
+    #v-cam {
+      position: absolute;
+      left: 0;
+      top: 62px;
+      width: 430px;
+      height: 594px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 38%, #3a3a56 0%, #262640 55%, #1a1a2c 100%);
+    }
+    #v-padwrap {
+      position: absolute;
+      left: 140px;
+      top: 104px;
+      width: 150px;
+      height: 380px;
+    }
+    #v-padrot {
+      position: absolute;
+      inset: 0;
+      transform: rotate(-9deg);
+    }
+    #v-pad {
+      position: absolute;
+      inset: 0;
+      border-radius: 75px;
+      background: linear-gradient(90deg, #e6dbe1 0%, #fbf7f9 38%, #f4edf1 62%, #ddd1d8 100%);
+      box-shadow:
+        0 26px 44px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    #v-core {
+      position: absolute;
+      left: 33px;
+      top: 42px;
+      width: 84px;
+      height: 296px;
+      border-radius: 42px;
+      background: rgba(255, 255, 255, 0.5);
+      box-shadow: inset 0 0 0 1px rgba(150, 130, 140, 0.18);
+    }
+    #v-stain {
+      position: absolute;
+      left: 40px;
+      top: 112px;
+      width: 70px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(168, 16, 58, 0.92) 0%,
+        rgba(168, 16, 58, 0.62) 46%,
+        rgba(168, 16, 58, 0) 74%
+      );
+    }
+    #v-brackets {
+      position: absolute;
+      left: 76px;
+      top: 62px;
+      width: 278px;
+      height: 470px;
+      opacity: 0;
+    }
+    .cn {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      border: 0 solid #ff4081;
+    }
+    .cn.tl { left: 0; top: 0; border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 14px; }
+    .cn.tr { right: 0; top: 0; border-top-width: 4px; border-right-width: 4px; border-top-right-radius: 14px; }
+    .cn.bl { left: 0; bottom: 0; border-bottom-width: 4px; border-left-width: 4px; border-bottom-left-radius: 14px; }
+    .cn.br { right: 0; bottom: 0; border-bottom-width: 4px; border-right-width: 4px; border-bottom-right-radius: 14px; }
+    #v-scan {
+      position: absolute;
+      left: 76px;
+      top: 62px;
+      width: 278px;
+      height: 3px;
+      border-radius: 2px;
+      background: #ff4081;
+      box-shadow: 0 0 22px 6px rgba(255, 64, 129, 0.55);
+      opacity: 0;
+    }
+    #v-flash {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      opacity: 0;
+    }
+    #v-fab {
+      position: absolute;
+      left: 184px;
+      top: 574px;
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      background: #c2185b;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    }
+    #v-fab svg {
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      width: 32px;
+      height: 32px;
+      fill: currentColor;
+    }
+    #v-result {
+      position: absolute;
+      left: 0;
+      top: 656px;
+      width: 430px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0;
+    }
+    #v-result .lbl {
+      font-size: 28px;
+      color: #f48fb1;
+    }
+    #v-result .val {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    #v-nums {
+      display: inline-grid;
+      text-align: right;
+    }
+    #v-nums span {
+      grid-area: 1 / 1;
+      opacity: 0;
+    }
+    #v-result .unit {
+      font-size: 28px;
+      font-weight: 500;
+    }
+
+    /* --- stats --- */
+    .slabel {
+      position: absolute;
+      left: 0;
+      width: 430px;
+      text-align: center;
+      font-size: 28px;
+      line-height: 34px;
+    }
+    .bar {
+      position: absolute;
+      width: 22px;
+      background: #2196f3;
+      transform-origin: 50% 100%;
+    }
+    .dl {
+      position: absolute;
+      top: 306px;
+      width: 60px;
+      text-align: center;
+      font-size: 20px;
+    }
+    #s-cal {
+      position: absolute;
+      left: 0;
+      top: 384px;
+      width: 430px;
+      height: 322px;
+      background: #0f0f1a;
+      overflow: hidden;
+    }
+    #s-cal .subbar {
+      background: #1a1a2e;
+    }
+    #s-grid {
+      position: absolute;
+      left: 0;
+      top: 62px;
+      width: 430px;
+      height: 260px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-auto-rows: 61.43px;
+      overflow: hidden;
+    }
+    #s-grid div {
+      position: relative;
+      border: 1px solid #616161;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+    }
+    #s-grid div b {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f44336;
+    }
+
+    #dm-snack {
+      position: absolute;
+      left: 0;
+      top: 758px;
+      width: 430px;
+      height: 50px;
+      background: #e6e0e9;
+      color: #322f35;
+      font-size: 28px;
+      line-height: 50px;
+      padding-left: 22px;
+      z-index: 3;
+      opacity: 0;
+    }
+    #dm-touch {
+      position: absolute;
+      left: -23px;
+      top: -23px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.34);
+      border: 2px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      z-index: 10;
+    }
+    </style>
+
+  <div data-hf-id="hf-ypkp" id="root" data-composition-id="phone" data-width="1920" data-height="1080">
+<!-- The phone: one continuous session, bottom nav switches the tab -->
+    <div data-hf-id="hf-jzy7" id="dm-phone-clip" class="clip" data-start="0" data-duration="15.27" data-track-index="3">
+      <div data-hf-id="hf-lrmr" id="dm-phone">
+        <div data-hf-id="hf-aqy5" id="dm-screen">
+          <div data-hf-id="hf-14q6" id="dm-pin"></div>
+          <div data-hf-id="hf-i9ih" id="dm-appbar">Draculin</div>
+
+          <div data-hf-id="hf-e50h" id="dm-body">
+            <!-- DracuQuiz -->
+            <div data-hf-id="hf-uxeg" id="sc-quiz" class="sc">
+              <div data-hf-id="hf-ilgu" id="q-ask">
+                <div data-hf-id="hf-z402" class="q" id="q1">El teu sagnat menstrual és més freqüent que cada 21 dies?</div>
+                <div data-hf-id="hf-by7i" class="q" id="q2" data-layout-ignore>El teu sagnat menstrual dura més de 7 dies?</div>
+                <div data-hf-id="hf-j75r" class="q" id="q3" data-layout-ignore>Consideres que el teu sagnat menstrual és excessivament abundant?</div>
+                <div data-hf-id="hf-i222" class="q" id="q4" data-layout-ignore>Pateixes dolors forts durant el teu període menstrual que interfereixen amb les teves activitats diàries?</div>
+                <div data-hf-id="hf-klc6" class="q" id="q5" data-layout-ignore>Experimentes símptomes addicionals (com ara nàusees, mal de cap intens, mareigs) durant el teu període?</div>
+                <div data-hf-id="hf-rs85" class="q" id="q6" data-layout-ignore>El teu període menstrual té un impacte negatiu en la teva vida social o emocional?</div>
+                <div data-hf-id="hf-bymc" class="qbtn" id="q-yes">Sí</div>
+                <div data-hf-id="hf-7vl1" class="qbtn" id="q-no">No</div>
+              </div>
+              <div data-hf-id="hf-yvgr" id="q-res">
+                <div data-hf-id="hf-rdw6" class="t1">Resultat del Test:</div>
+                <div data-hf-id="hf-va9w" class="t2">Impacte moderat, pot requerir una revisió mèdica.</div>
+                <div data-hf-id="hf-dh9w" class="rb">Restart Quiz</div>
+              </div>
+            </div>
+
+            <!-- DracuVision -->
+            <div data-hf-id="hf-cx82" id="sc-vision" class="sc" style="opacity: 0">
+              <div data-hf-id="hf-yksy" class="subbar">DracuVision</div>
+              <div data-hf-id="hf-phe3" id="v-cam">
+                <div data-hf-id="hf-jnvt" id="v-padwrap">
+                  <div data-hf-id="hf-3kg0" id="v-padrot">
+                    <div data-hf-id="hf-z5z5" id="v-pad">
+                      <div data-hf-id="hf-phvj" id="v-core"></div>
+                      <div data-hf-id="hf-o395" id="v-stain"></div>
+                    </div>
+                  </div>
+                </div>
+                <div data-hf-id="hf-yfe1" id="v-brackets">
+                  <div data-hf-id="hf-ru71" class="cn tl"></div><div data-hf-id="hf-r2f7" class="cn tr"></div><div data-hf-id="hf-kugr" class="cn bl"></div><div data-hf-id="hf-an1h" class="cn br"></div>
+                </div>
+                <div data-hf-id="hf-sbn1" id="v-scan"></div>
+                <div data-hf-id="hf-bfns" id="v-flash"></div>
+              </div>
+              <div data-hf-id="hf-3zxp" id="v-fab">
+                <svg data-hf-id="hf-ulu9" viewBox="0 0 24 24"><path data-hf-id="hf-crvv" d="M9.4 10.5l4.77-8.26C13.47 2.09 12.75 2 12 2c-2.4 0-4.6.85-6.32 2.25l3.66 6.35.06-.1zM21.54 9c-.92-2.92-3.15-5.26-6-6.34L11.88 9h9.66zm.26 1h-7.49l.29.5 4.76 8.25C21 16.97 22 14.61 22 12c0-.69-.07-1.35-.2-2zM8.54 12l-3.9-6.75C3.01 7.03 2 9.39 2 12c0 .69.07 1.35.2 2h7.49l-1.15-2zm-6.08 3c.92 2.92 3.15 5.26 6 6.34L12.12 15H2.46zm11.27 0l-3.9 6.76c.7.15 1.42.24 2.17.24 2.4 0 4.6-.85 6.32-2.25l-3.66-6.35-.93 1.6z" /></svg>
+              </div>
+              <div data-hf-id="hf-ln55" id="v-result">
+                <span data-hf-id="hf-2hbz" class="lbl">Blood volume</span>
+                <span data-hf-id="hf-jdrm" class="val"><span data-hf-id="hf-21bm" id="v-nums"><span data-hf-id="hf-mar7" data-layout-ignore>0</span><span data-hf-id="hf-mp28" data-layout-ignore>1</span><span data-hf-id="hf-li55" data-layout-ignore>2</span><span data-hf-id="hf-lwg6" data-layout-ignore>3</span><span data-hf-id="hf-kpj3" data-layout-ignore>4</span><span data-hf-id="hf-l3u4" data-layout-ignore>5</span><span data-hf-id="hf-jwx1" data-layout-ignore>6</span><span data-hf-id="hf-g6ua">7</span></span><span data-hf-id="hf-dhp2" class="unit">ml</span></span>
+              </div>
+            </div>
+
+            <!-- DracuStats -->
+            <div data-hf-id="hf-0ydf" id="sc-stats" class="sc" style="opacity: 0">
+              <div data-hf-id="hf-hxoh" class="subbar">DracuStats</div>
+              <div data-hf-id="hf-g1vi" class="slabel" style="top: 68px">ML per Day</div>
+              <div data-hf-id="hf-5m3x" class="bar" id="s-bar0" style="left: 19.7px; top: 245px; height: 55px"></div>
+              <div data-hf-id="hf-alwm" class="bar" id="s-bar1" style="left: 81.1px; top: 190px; height: 110px"></div>
+              <div data-hf-id="hf-f5xl" class="bar" id="s-bar2" style="left: 142.6px; top: 223px; height: 77px"></div>
+              <div data-hf-id="hf-trv5" class="bar" id="s-bar3" style="left: 204px; top: 135px; height: 165px"></div>
+              <div data-hf-id="hf-73xd" class="bar" id="s-bar4" style="left: 265.4px; top: 212px; height: 88px"></div>
+              <div data-hf-id="hf-7x6f" class="bar" id="s-bar5" style="left: 326.9px; top: 256px; height: 44px"></div>
+              <div data-hf-id="hf-ae8u" class="bar" id="s-bar6" style="left: 388.3px; top: 234px; height: 66px"></div>
+              <div data-hf-id="hf-5ujo" class="dl" style="left: 0.7px">Mon</div>
+              <div data-hf-id="hf-7cpg" class="dl" style="left: 62.1px">Tue</div>
+              <div data-hf-id="hf-taad" class="dl" style="left: 123.6px">Wed</div>
+              <div data-hf-id="hf-yz7i" class="dl" style="left: 185px">Thu</div>
+              <div data-hf-id="hf-3c2w" class="dl" style="left: 246.4px">Fri</div>
+              <div data-hf-id="hf-q7hc" class="dl" style="left: 307.9px">Sat</div>
+              <div data-hf-id="hf-ccpw" class="dl" style="left: 369.3px">Sun</div>
+              <div data-hf-id="hf-m1mf" class="slabel" style="top: 344px">Calendar with Period Days</div>
+              <div data-hf-id="hf-gyrr" id="s-cal">
+                <div data-hf-id="hf-ri8u" class="subbar">Period Calendar</div>
+                <div data-hf-id="hf-d2jd" id="s-grid" data-layout-allow-overflow data-layout-ignore>
+                  <div data-hf-id="hf-oy6b">1</div><div data-hf-id="hf-ojva">2<b data-hf-id="hf-xujp"></b></div><div data-hf-id="hf-o5k9">3<b data-hf-id="hf-ey49"></b></div><div data-hf-id="hf-nr98">4<b data-hf-id="hf-g51c"></b></div><div data-hf-id="hf-ncy7">5<b data-hf-id="hf-fqqb"></b></div><div data-hf-id="hf-myn6">6</div><div data-hf-id="hf-mkc5">7</div>
+                  <div data-hf-id="hf-m614">8</div><div data-hf-id="hf-lrq3">9</div><div data-hf-id="hf-w8cp">10</div><div data-hf-id="hf-wmnq">11</div><div data-hf-id="hf-x0yr">12</div><div data-hf-id="hf-xf9s">13</div><div data-hf-id="hf-un4l">14</div>
+                  <div data-hf-id="hf-v1fm">15</div><div data-hf-id="hf-vfqn">16</div><div data-hf-id="hf-vu1o">17</div><div data-hf-id="hf-t1wh">18</div><div data-hf-id="hf-tg7i">19</div><div data-hf-id="hf-x00i">20</div><div data-hf-id="hf-wlph">21</div>
+                  <div data-hf-id="hf-xsmk">22</div><div data-hf-id="hf-xebj">23</div><div data-hf-id="hf-yl8m">24</div><div data-hf-id="hf-y6xl">25</div><div data-hf-id="hf-zduo">26</div><div data-hf-id="hf-yzjn">27</div><div data-hf-id="hf-ttka">28<b data-hf-id="hf-dr76"></b></div>
+                  <div data-hf-id="hf-tf99">29<b data-hf-id="hf-dcw5"></b></div><div data-hf-id="hf-xrob">30<b data-hf-id="hf-ejt8"></b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom navigation: DracuNews, DracuChat, DracuQuiz, DracuVision, DracuStats -->
+          <div data-hf-id="hf-mnp0" id="dm-nav">
+            <div data-hf-id="hf-7rwu" class="ni" id="ni0"><svg data-hf-id="hf-1tol" viewBox="0 0 24 24"><path data-hf-id="hf-xi8u" d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" /></svg></div>
+            <div data-hf-id="hf-bq0v" class="ni" id="ni1"><svg data-hf-id="hf-30lo" viewBox="0 0 24 24"><path data-hf-id="hf-83iw" d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z" /></svg></div>
+            <div data-hf-id="hf-0uj8" class="ni" id="ni2"><svg data-hf-id="hf-2man" viewBox="0 0 24 24"><path data-hf-id="hf-ae9w" d="M13 8.57c-.79 0-1.43.64-1.43 1.43s.64 1.43 1.43 1.43 1.43-.64 1.43-1.43-.64-1.43-1.43-1.43z" /><path data-hf-id="hf-5sdx" d="M13 3C9.25 3 6.2 5.94 6.02 9.64L4.1 12.2c-.25.33-.01.8.4.8H6v3c0 1.1.9 2 2 2h1v3h7v-4.68c2.36-1.12 4-3.53 4-6.32 0-3.87-3.13-7-7-7zm3 7c0 .13-.01.24-.03.35l.74.55c.07.05.09.15.04.22l-.7 1.2c-.04.07-.13.1-.2.07l-.82-.35c-.17.14-.36.25-.56.34l-.11.89c-.01.08-.08.14-.16.14h-1.4c-.08 0-.15-.06-.16-.14l-.11-.89c-.2-.09-.39-.2-.56-.34l-.82.35c-.07.03-.16 0-.2-.07l-.7-1.2c-.04-.07-.02-.16.04-.22l.74-.55c-.02-.11-.03-.23-.03-.35s.01-.24.03-.35l-.74-.55c-.07-.05-.09-.15-.04-.22l.7-1.2c.04-.07.13-.1.2-.07l.82.35c.17-.14.36-.25.56-.34l.11-.89c.01-.08.08-.14.16-.14h1.4c.08 0 .15.06.16.14l.11.89c.2.09.39.2.56.34l.82-.35c.07-.03.16 0 .2.07l.7 1.2c.04.07.02.16-.04.22l-.74.55c.02.11.03.23.03.35z" /></svg></div>
+            <div data-hf-id="hf-1m71" class="ni" id="ni3"><svg data-hf-id="hf-3t7q" viewBox="0 0 24 24"><circle data-hf-id="hf-nouh" cx="12" cy="12" r="3.2" /><path data-hf-id="hf-ysha" d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" /></svg></div>
+            <div data-hf-id="hf-kdwq" class="ni" id="ni4"><svg data-hf-id="hf-3ewp" viewBox="0 0 24 24"><path data-hf-id="hf-12y4" d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z" /></svg></div>
+            <div data-hf-id="hf-kxjw" class="nl" id="nl2">DracuQuiz</div>
+            <div data-hf-id="hf-b1rq" class="nl" id="nl3">DracuVision</div>
+            <div data-hf-id="hf-bfaq" class="nl" id="nl4">DracuStats</div>
+          </div>
+
+          <div data-hf-id="hf-9lbn" id="dm-snack">15</div>
+          <div data-hf-id="hf-b6lq" id="dm-touch"></div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+  <script>
+    var tl = gsap.timeline({ paused: true });
+    var T0 = 4.39; // this scene's host starts at 4.39 s on the film clock
+    function A(t) {
+      return Math.round((t - T0) * 1000) / 1000;
+    }
+
+    // ---------- helpers ----------
+    function press(sel, t, up) {
+      up = up || 0.22;
+      tl.fromTo(sel, { scale: 1 }, { scale: 0.8, duration: 0.07, ease: "power2.out", immediateRender: false }, A(t));
+      tl.to(sel, { scale: 1, duration: up, ease: "power3.out" }, A(t + 0.07));
+    }
+
+    // ---------- phone enters / leaves ----------
+    tl.fromTo("#dm-phone", { y: 170, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#dm-phone", { x: 0, opacity: 1, filter: "blur(0px)" }, { x: 150, opacity: 0, filter: "blur(10px)", duration: 0.45, ease: "power3.in", immediateRender: false }, A(18.95));
+
+    // ---------- bottom nav: three selection states (quiz -> vision -> stats) ----------
+    var NAV = {
+      quiz: { x: [15, 85, 195, 305, 375], sel: 2 },
+      vision: { x: [15, 85, 155, 265, 375], sel: 3 },
+      stats: { x: [15, 85, 155, 225, 335], sel: 4 },
+    };
+    function navY(state, j) {
+      return state.sel === j ? 10 : 26;
+    }
+    function navColor(state, j) {
+      return state.sel === j ? "#ff4081" : "#f48fb1";
+    }
+    for (var j = 0; j < 5; j++) {
+      gsap.set("#ni" + j, { x: NAV.quiz.x[j], y: navY(NAV.quiz, j), color: navColor(NAV.quiz, j) });
+    }
+    gsap.set("#nl2", { x: 140, opacity: 1 });
+    gsap.set("#nl3", { x: 210 });
+    gsap.set("#nl4", { x: 280 });
+
+    function navMove(from, to, t, outLabel, inLabel) {
+      for (var j = 0; j < 5; j++) {
+        tl.fromTo(
+          "#ni" + j,
+          { x: from.x[j], y: navY(from, j), color: navColor(from, j) },
+          { x: to.x[j], y: navY(to, j), color: navColor(to, j), duration: 0.32, ease: "power2.inOut", immediateRender: false },
+          A(t),
+        );
+      }
+      tl.to(outLabel, { opacity: 0, duration: 0.12, ease: "none" }, A(t));
+      tl.fromTo(inLabel, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, A(t + 0.12));
+    }
+
+    // ---------- touch dot ----------
+    function dotTo(fromX, fromY, toX, toY, t0, dur) {
+      tl.fromTo(
+        "#dm-touch",
+        { x: fromX, y: fromY, opacity: 0 },
+        { x: toX, y: toY, opacity: 1, duration: dur, ease: "power2.out", immediateRender: false },
+        A(t0),
+      );
+    }
+    function dotOut(t) {
+      tl.to("#dm-touch", { opacity: 0, duration: 0.15, ease: "power1.in" }, A(t));
+    }
+
+    // =====================================================================
+    // SCENE 2 — DracuQuiz (4.39 - 10.93)
+    // =====================================================================
+    // beat-locked: 8.74s strong cue — verdict lands
+
+    // question 1 is the real first question; held ~2.6 s so it can be read
+    tl.fromTo("#q1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, A(4.7));
+    tl.fromTo("#q-yes", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, A(4.8));
+    tl.fromTo("#q-no", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, A(4.85));
+
+    // finger arrives, taps "Sí" at 7.64 s (beat 7.64)
+    dotTo(330, 640, 215, 497, 6.9, 0.7);
+    press("#dm-touch", 7.64, 0.07);
+    press("#q-yes", 7.64);
+
+    // the remaining questions flip past (deliberately sped up): 5 flips, one every 0.2 s
+    var flips = [7.76, 7.96, 8.16, 8.36, 8.56];
+    for (var f = 0; f < flips.length; f++) {
+      var prev = "#q" + (f + 1);
+      var next = "#q" + (f + 2);
+      tl.set(prev, { opacity: 0 }, A(flips[f]));
+      tl.fromTo(next, { opacity: 0, filter: "blur(5px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.08, ease: "none" }, A(flips[f]));
+      tl.fromTo("#dm-touch", { scale: 1 }, { scale: 0.84, duration: 0.05, ease: "none", immediateRender: false }, A(flips[f] + 0.07));
+      tl.to("#dm-touch", { scale: 1, duration: 0.09, ease: "none" }, A(flips[f] + 0.12));
+    }
+    // beat-locked: 8.74s — the real result screen
+    tl.fromTo("#q-ask", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(6px)", duration: 0.12, ease: "power2.in", immediateRender: false }, A(8.66));
+    tl.fromTo("#q-res", { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, A(8.74));
+    dotOut(8.8);
+
+    // tap the DracuVision tab (press 10.80), match-cut on the rebound at 10.93 (beat, strong cue)
+    dotTo(362, 905, 325, 854, 10.2, 0.55);
+    press("#dm-touch", 10.8);
+    navMove(NAV.quiz, NAV.vision, 10.93, "#nl2", "#nl3");
+    dotOut(11.05);
+
+    // screen swap quiz -> vision ("the new screen comes in slightly large and settles")
+    tl.fromTo("#sc-quiz", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in", immediateRender: false }, A(10.93));
+    tl.fromTo("#sc-vision", { opacity: 0, scale: 1.04, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, A(10.93));
+
+    // =====================================================================
+    // SCENE 3 — DracuVision (10.93 - 16.38)
+    // =====================================================================
+
+    // finger -> shutter, press at 13.11 (beat-locked: strong cue 0.98)
+    dotTo(300, 770, 215, 697, 12.35, 0.7);
+    press("#dm-touch", 13.11);
+    press("#v-fab", 13.11);
+    tl.fromTo("#v-flash", { opacity: 0 }, { opacity: 0.5, duration: 0.06, ease: "none", immediateRender: false }, A(13.11));
+    tl.to("#v-flash", { opacity: 0, duration: 0.36, ease: "power2.out" }, A(13.17));
+    dotOut(13.32);
+    // analysis frame closes in on the pad, a scan line sweeps it
+    tl.fromTo("#v-brackets", { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out", immediateRender: false }, A(13.14));
+    tl.fromTo("#v-scan", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.08, ease: "none", immediateRender: false }, A(13.36));
+    tl.fromTo("#v-scan", { y: 0 }, { y: 464, duration: 0.8, ease: "power1.inOut", immediateRender: false }, A(13.36));
+    tl.to("#v-scan", { opacity: 0, duration: 0.12, ease: "none" }, A(14.04));
+    // the estimate counts up under the viewfinder (stand-in value 7 ml, matching Wednesday in the sample chart)
+    tl.fromTo("#v-result", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, A(13.64));
+    for (var n = 0; n <= 7; n++) {
+      tl.set("#v-nums span:nth-child(" + (n + 1) + ")", { opacity: 1 }, A(13.7 + n * 0.065));
+      if (n < 7) tl.set("#v-nums span:nth-child(" + (n + 1) + ")", { opacity: 0 }, A(13.7 + (n + 1) * 0.065));
+    }
+
+    // tap the DracuStats tab (press 16.25), cut on the rebound at 16.38 (beat)
+    dotTo(330, 905, 395, 854, 15.6, 0.6);
+    press("#dm-touch", 16.25);
+    navMove(NAV.vision, NAV.stats, 16.38, "#nl3", "#nl4");
+    dotOut(16.5);
+    tl.fromTo("#sc-vision", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in", immediateRender: false }, A(16.38));
+    tl.fromTo("#sc-stats", { opacity: 0, scale: 1.04, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, A(16.38));
+
+    // =====================================================================
+    // SCENE 4 — DracuStats (16.38 - 19.66)
+    // =====================================================================
+
+    // beat-grid: the bar cascade opens on the 16.38 beat (+0.12 s), Mon..Sun 0.1 s apart
+    for (var b = 0; b < 7; b++) {
+      tl.fromTo("#s-bar" + b, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.out" }, A(16.5 + b * 0.1));
+    }
+    // finger taps Thursday at 17.47 (beat-locked: strong cue 0.99), the app answers with its real snackbar "15"
+    dotTo(300, 420, 215, 287, 17.0, 0.42);
+    press("#dm-touch", 17.47);
+    dotOut(17.7);
+    tl.fromTo("#dm-snack", { y: 52, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, A(17.5));
+    tl.to("#dm-snack", { y: 52, opacity: 0, duration: 0.22, ease: "power2.in" }, A(18.5));
+
+    window.__timelines["phone"] = tl;
+  </script>
+</template>

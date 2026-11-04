@@ -1,0 +1,101 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Roboto", sans-serif;
+      color: #ffffff;
+    }
+    #ot-wm-clip {
+      position: absolute;
+      inset: 0;
+    }
+    #ot-wm {
+      position: absolute;
+      left: 0;
+      top: -70px;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wm {
+      position: relative;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 220px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .wl {
+      position: relative;
+      display: inline-block;
+    }
+    .wl .drop {
+      position: absolute;
+      left: 50%;
+      top: 0.172em;
+      width: 0.125em;
+      height: 0.167em;
+      margin-left: -0.0625em;
+      fill: #ff4081;
+      overflow: visible;
+    }
+    #ot-tag-clip,
+    #ot-credit-clip {
+      position: absolute;
+      left: 0;
+      width: 1920px;
+      text-align: center;
+    }
+    #ot-tag-clip {
+      top: 632px;
+      height: 70px;
+    }
+    #ot-credit-clip {
+      top: 728px;
+      height: 44px;
+    }
+    #ot-tag {
+      font-size: 46px;
+      font-weight: 400;
+      letter-spacing: 0.005em;
+      color: #ffffff;
+    }
+    #ot-credit {
+      font-size: 30px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #f48fb1;
+    }
+  </style>
+
+  <div data-hf-id="hf-x7nm" id="root" data-composition-id="outro" data-width="1920" data-height="1080">
+    <!-- The wordmark arrives already landed (carried across from the demo scene); this file only holds the pose -->
+    <div data-hf-id="hf-ad8g" id="ot-wm-clip" class="clip" data-start="0" data-duration="2.84" data-track-index="1">
+      <div data-hf-id="hf-ox29" id="ot-wm">
+        <div data-hf-id="hf-35fs" class="wm">
+          <span data-hf-id="hf-v2js" class="wl">D</span><span data-hf-id="hf-brey" class="wl">r</span><span data-hf-id="hf-5stj" class="wl">a</span><span data-hf-id="hf-507h" class="wl">c</span><span data-hf-id="hf-dqy3" class="wl">u</span><span data-hf-id="hf-aysw" class="wl">l</span><span data-hf-id="hf-ggjb" class="wl">ı<svg data-hf-id="hf-kwsu" class="drop" viewBox="0 0 24 32"><path data-hf-id="hf-e7zv" d="M12 0C12 0 2 14 2 21a10 10 0 0 0 20 0C22 14 12 0 12 0z" /></svg></span><span data-hf-id="hf-a66u" class="wl">n</span>
+        </div>
+      </div>
+    </div>
+    <div data-hf-id="hf-1wij" id="ot-tag-clip" class="clip" data-start="0.3" data-duration="2.54" data-track-index="2">
+      <div data-hf-id="hf-9mzo" id="ot-tag">Chatbot + computer vision for menstrual health.</div>
+    </div>
+    <div data-hf-id="hf-fto9" id="ot-credit-clip" class="clip" data-start="0.62" data-duration="2.22" data-track-index="3">
+      <div data-hf-id="hf-nalo" id="ot-credit">BitsXLaMarató 2023 finalist</div>
+    </div>
+  </div>
+
+  <script>
+    var tl = gsap.timeline({ paused: true });
+    // abs 19.66 + local; tagline ~20.0 s, credit ~20.45 s, then a long hold under the music fade
+    tl.fromTo("#ot-tag", { opacity: 0, y: 12, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.34);
+    tl.fromTo("#ot-credit", { opacity: 0, y: 10, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out" }, 0.64);
+    window.__timelines["outro"] = tl;
+  </script>
+</template>

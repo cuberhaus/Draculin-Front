@@ -1,0 +1,121 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Roboto", sans-serif;
+      color: #ffffff;
+    }
+/* ---------- left column copy ---------- */
+    .copy {
+      position: absolute;
+      left: 200px;
+      top: 388px;
+      width: 880px;
+      height: 300px;
+    }
+    .kicker {
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f48fb1;
+      line-height: 34px;
+    }
+    .h {
+      position: absolute;
+      left: 0;
+      top: 62px;
+      width: 880px;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 88px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+    .h .w {
+      display: inline-block;
+    }
+
+      </style>
+
+  <div data-hf-id="hf-rlrq" id="root" data-composition-id="copy" data-width="1920" data-height="1080">
+<!-- Left column: DracuQuiz -->
+    <div data-hf-id="hf-53yo" id="dm-copy-quiz" class="clip" data-start="0" data-duration="6.54" data-track-index="2">
+      <div data-hf-id="hf-bdx3" class="copy">
+        <div data-hf-id="hf-yvtn" class="kicker" id="cq-kicker">DracuQuiz</div>
+        <div data-hf-id="hf-yj7m" class="h" id="cq-h1"><span data-hf-id="hf-e2s0" class="w">Six</span> <span data-hf-id="hf-yps1" class="w">questions.</span></div>
+        <div data-hf-id="hf-sdht" class="h" id="cq-h2"><span data-hf-id="hf-ri5e" class="w">Mild,</span> <span data-hf-id="hf-8w93" class="w">moderate,</span><br data-hf-id="hf-x5px" /><span data-hf-id="hf-uvb9" class="w">or</span> <span data-hf-id="hf-ocqm" class="w">severe.</span></div>
+      </div>
+    </div>
+
+    <!-- Left column: DracuVision -->
+    <div data-hf-id="hf-7ect" id="dm-copy-vision" class="clip" data-start="6.54" data-duration="5.45" data-track-index="2">
+      <div data-hf-id="hf-r8s7" class="copy">
+        <div data-hf-id="hf-5tm5" class="kicker" id="cv-kicker">DracuVision</div>
+        <div data-hf-id="hf-h3sr" class="h" id="cv-h1"><span data-hf-id="hf-44wg" class="w">Photograph</span> <span data-hf-id="hf-b7a3" class="w">a</span> <span data-hf-id="hf-wcjx" class="w">pad</span><br data-hf-id="hf-rsrt" /><span data-hf-id="hf-6dll" class="w">or</span> <span data-hf-id="hf-ln33" class="w">tampon.</span></div>
+        <div data-hf-id="hf-68b4" class="h" id="cv-h2"><span data-hf-id="hf-rypw" class="w">Get</span> <span data-hf-id="hf-7zyz" class="w">a</span> <span data-hf-id="hf-f9ko" class="w">blood</span><br data-hf-id="hf-szow" /><span data-hf-id="hf-4vwa" class="w">volume</span> <span data-hf-id="hf-6a00" class="w">estimate.</span></div>
+      </div>
+    </div>
+
+    <!-- Left column: DracuStats -->
+    <div data-hf-id="hf-f67c" id="dm-copy-stats" class="clip" data-start="11.99" data-duration="2.56" data-track-index="2">
+      <div data-hf-id="hf-quh6" class="copy">
+        <div data-hf-id="hf-pfs3" class="kicker" id="cs-kicker">DracuStats</div>
+        <div data-hf-id="hf-kb9g" class="h" id="cs-h1"><span data-hf-id="hf-kkci" class="w">Day</span> <span data-hf-id="hf-2ynp" class="w">by</span> <span data-hf-id="hf-rgbo" class="w">day.</span></div>
+      </div>
+    </div>
+
+      </div>
+
+  <script>
+    var tl = gsap.timeline({ paused: true });
+    var T0 = 4.39; // this scene's host starts at 4.39 s on the film clock
+    function A(t) {
+      return Math.round((t - T0) * 1000) / 1000;
+    }
+
+    // Headlines arrive word by word (blur -> sharp), then hold still; kickers are the app's own tab names.
+    function wordsIn(sel, t) {
+      tl.fromTo(
+        sel + " .w",
+        { opacity: 0, y: 12, filter: "blur(8px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.42, ease: "power3.out", stagger: 0.075 },
+        A(t),
+      );
+    }
+    function kickerIn(sel, t) {
+      tl.fromTo(sel, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, A(t));
+    }
+    function out(sel, t) {
+      tl.to(sel, { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, A(t));
+    }
+
+    // DracuQuiz (4.39 - 10.93)
+    kickerIn("#cq-kicker", 4.95);
+    wordsIn("#cq-h1", 5.05);
+    out("#cq-h1", 8.5);
+    // beat-locked: 8.74 s strong cue, the verdict lands with the phone's result screen
+    wordsIn("#cq-h2", 8.74);
+    out("#cq-h2", 10.7);
+    out("#cq-kicker", 10.7);
+
+    // DracuVision (10.93 - 16.38)
+    kickerIn("#cv-kicker", 11.05);
+    wordsIn("#cv-h1", 11.2);
+    out("#cv-h1", 13.42);
+    wordsIn("#cv-h2", 13.64);
+    out("#cv-h2", 16.15);
+    out("#cv-kicker", 16.15);
+
+    // DracuStats (16.38 - 19.66)
+    kickerIn("#cs-kicker", 16.45);
+    wordsIn("#cs-h1", 16.6);
+    out("#cs-h1", 18.72);
+    out("#cs-kicker", 18.72);
+
+    window.__timelines["copy"] = tl;
+  </script>
+</template>

@@ -1,0 +1,192 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Roboto", sans-serif;
+      color: #ffffff;
+    }
+
+    /* --- DracuChat input at hero scale (the real field: hint "Type a message...", send IconButton) --- */
+    #hk-field-clip {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-field {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-kicker {
+      position: absolute;
+      left: 360px;
+      top: 392px;
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #f48fb1;
+    }
+    #hk-underline {
+      position: absolute;
+      left: 360px;
+      top: 596px;
+      width: 1200px;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.38);
+    }
+    #hk-hint,
+    #hk-typed {
+      position: absolute;
+      left: 360px;
+      top: 450px;
+      height: 150px;
+      line-height: 150px;
+      font-size: 88px;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    #hk-hint {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    #hk-typed {
+      color: #ffffff;
+    }
+    .ch {
+      position: relative;
+      display: inline-block;
+      opacity: 0;
+      white-space: pre;
+    }
+    .ch i {
+      position: absolute;
+      right: -7px;
+      top: 26px;
+      width: 5px;
+      height: 98px;
+      border-radius: 2px;
+      background: #ff4081;
+      opacity: 0;
+    }
+    #hk-send {
+      position: absolute;
+      left: 1466px;
+      top: 484px;
+      width: 80px;
+      height: 80px;
+      color: #cac4d0;
+    }
+    #hk-send svg {
+      width: 80px;
+      height: 80px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* --- Wordmark (shared construction with the demo + outro lockups) --- */
+    #hk-wm-clip {
+      position: absolute;
+      inset: 0;
+    }
+    #hk-wm {
+      position: absolute;
+      left: 0;
+      top: -70px;
+      width: 1920px;
+      height: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wm {
+      position: relative;
+      font-family: "Playfair Display", serif;
+      font-weight: 500;
+      font-size: 220px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .wl {
+      position: relative;
+      display: inline-block;
+    }
+    .wl .drop {
+      position: absolute;
+      left: 50%;
+      top: 0.172em;
+      width: 0.125em;
+      height: 0.167em;
+      margin-left: -0.0625em;
+      fill: #ff4081;
+      overflow: visible;
+    }
+  </style>
+
+  <div data-hf-id="hf-ktv8" id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-c59r" id="hk-field-clip" class="clip" data-start="0" data-duration="2.9" data-track-index="1">
+      <div data-hf-id="hf-dskd" id="hk-field">
+        <div data-hf-id="hf-wfln" id="hk-kicker">DracuChat</div>
+        <div data-hf-id="hf-1c5p" id="hk-underline"></div>
+        <div data-hf-id="hf-vt6n" id="hk-hint" data-layout-ignore>Type a message...</div>
+        <div data-hf-id="hf-rnlk" id="hk-typed" data-layout-ignore><span data-hf-id="hf-3tzq" class="ch" id="hk-c0">I<i data-hf-id="hf-wt6k"></i></span><span data-hf-id="hf-1x5n" class="ch" id="hk-c1">s<i data-hf-id="hf-zeb8"></i></span><span data-hf-id="hf-b1kp" class="ch" id="hk-c2"> <i data-hf-id="hf-y7e5"></i></span><span data-hf-id="hf-yx70" class="ch" id="hk-c3">t<i data-hf-id="hf-ylp6"></i></span><span data-hf-id="hf-o6ph" class="ch" id="hk-c4">h<i data-hf-id="hf-0l8b"></i></span><span data-hf-id="hf-42qt" class="ch" id="hk-c5">i<i data-hf-id="hf-0zjc"></i></span><span data-hf-id="hf-25wq" class="ch" id="hk-c6">s<i data-hf-id="hf-zsm9"></i></span><span data-hf-id="hf-xnx0" class="ch" id="hk-c7"> <i data-hf-id="hf-06xa"></i></span><span data-hf-id="hf-zcav" class="ch" id="hk-c8">n<i data-hf-id="hf-26gf"></i></span><span data-hf-id="hf-f8c7" class="ch" id="hk-c9">o<i data-hf-id="hf-2krg"></i></span><span data-hf-id="hf-oss4" class="ch" id="hk-c10">r<i data-hf-id="hf-oz7w"></i></span><span data-hf-id="hf-cz4m" class="ch" id="hk-c11">m<i data-hf-id="hf-okwv"></i></span><span data-hf-id="hf-g8j3" class="ch" id="hk-c12">a<i data-hf-id="hf-o6lu"></i></span><span data-hf-id="hf-yuoz" class="ch" id="hk-c13">l<i data-hf-id="hf-jqbp"></i></span><span data-hf-id="hf-9qvj" class="ch" id="hk-c14">?<i data-hf-id="hf-qkg0"></i></span></div>
+        <div data-hf-id="hf-r0th" id="hk-send">
+          <svg data-hf-id="hf-ulu9" viewBox="0 0 24 24"><path data-hf-id="hf-1r01" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" /></svg>
+        </div>
+      </div>
+    </div>
+
+    <div data-hf-id="hf-sxrm" id="hk-wm-clip" class="clip" data-start="2.7" data-duration="1.69" data-track-index="2">
+      <div data-hf-id="hf-vs0r" id="hk-wm">
+        <div data-hf-id="hf-35fs" class="wm">
+          <span data-hf-id="hf-nrlk" class="wl hk-l">D</span><span data-hf-id="hf-rqnu" class="wl hk-l">r</span><span data-hf-id="hf-yhvb" class="wl hk-l">a</span><span data-hf-id="hf-xp99" class="wl hk-l">c</span><span data-hf-id="hf-tq6z" class="wl hk-l">u</span><span data-hf-id="hf-3nuo" class="wl hk-l">l</span><span data-hf-id="hf-625x" class="wl hk-l" id="hk-wi">ı<svg data-hf-id="hf-zwfr" id="hk-drop" class="drop" viewBox="0 0 24 32"><path data-hf-id="hf-e7zv" d="M12 0C12 0 2 14 2 21a10 10 0 0 0 20 0C22 14 12 0 12 0z" /></svg></span><span data-hf-id="hf-2v8m" class="wl hk-l">n</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var tl = gsap.timeline({ paused: true });
+
+    // ---- Typing: "Is this normal?" at 0.062 s per character, hint disappears on the first key ----
+    var T0 = 0.3;
+    var STEP = 0.062;
+    tl.set("#hk-hint", { opacity: 0 }, T0);
+    tl.fromTo("#hk-underline", { backgroundColor: "rgba(255,255,255,0.38)" }, { backgroundColor: "#f48fb1", duration: 0.2, ease: "power2.out", immediateRender: false }, T0);
+    for (var k = 0; k < 15; k++) {
+      var tk = T0 + k * STEP;
+      tl.set("#hk-c" + k, { opacity: 1 }, tk);
+      tl.set("#hk-c" + k + " i", { opacity: 1 }, tk);
+      if (k < 14) tl.set("#hk-c" + k + " i", { opacity: 0 }, T0 + (k + 1) * STEP);
+    }
+
+    // ---- Send: the icon presses (2.19 s), text lifts away, the field clears and the hint returns ----
+    tl.fromTo("#hk-send", { scale: 1, color: "#cac4d0" }, { scale: 0.86, color: "#ff4081", duration: 0.09, ease: "power2.out", immediateRender: false }, 2.14);
+    tl.to("#hk-send", { scale: 1, duration: 0.3, ease: "power3.out" }, 2.23);
+    tl.set("#hk-c14 i", { opacity: 0 }, 2.2);
+    tl.fromTo("#hk-typed", { opacity: 1, y: 0, filter: "blur(0px)" }, { opacity: 0, y: -36, filter: "blur(10px)", duration: 0.26, ease: "power2.in", immediateRender: false }, 2.2);
+    tl.fromTo("#hk-hint", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power2.out", immediateRender: false }, 2.4);
+    tl.fromTo("#hk-underline", { backgroundColor: "#f48fb1" }, { backgroundColor: "rgba(255,255,255,0.38)", duration: 0.2, ease: "power2.out", immediateRender: false }, 2.3);
+
+    // ---- The field blurs out; the name arrives letter by letter (beat 2.73) ----
+    tl.fromTo("#hk-field", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(12px)", duration: 0.26, ease: "power2.in", immediateRender: false }, 2.6);
+
+    tl.fromTo(
+      ".hk-l",
+      { opacity: 0, y: 16, filter: "blur(16px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", stagger: 0.05 },
+      2.73,
+    );
+    // the blood-drop that dots the i falls into place
+    tl.fromTo("#hk-drop", { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.in" }, 3.14);
+
+    // ---- Carry the wordmark into the corner lockup (match-cut to the demo scene at 4.39 s) ----
+    // lockup pose: scale 0.2 (44 px), left edge at x=200, vertical centre y=118
+    var LOCK = { scale: 0.2, x: -675, y: -352 };
+    tl.fromTo("#hk-wm", { scale: 1, x: 0, y: 0 }, { scale: LOCK.scale, x: LOCK.x, y: LOCK.y, duration: 0.49, ease: "power3.inOut", immediateRender: false }, 3.9);
+
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

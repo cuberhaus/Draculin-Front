@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0f1a; /* scaffoldBackgroundColor */
+    }
+    /* Blood-pink glow: radial (no banding), audio-reactive via the music's RMS + bass */
+    #glow {
+      position: absolute;
+      left: 210px;
+      top: -210px;
+      width: 1500px;
+      height: 1500px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle,
+        rgba(233, 30, 99, 0.5) 0%,
+        rgba(233, 30, 99, 0.2) 34%,
+        rgba(233, 30, 99, 0.06) 52%,
+        rgba(15, 15, 26, 0) 70%
+      );
+      opacity: 0.4;
+    }
+    /* static grain keeps the dark radial from banding in H.264 */
+    #grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -0.2'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+    }
+  </style>
+
+  <div data-hf-id="hf-6s8w" id="root" data-composition-id="ground" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-5liy" id="gd-glow-clip" class="clip" data-start="0" data-duration="22.5" data-track-index="1">
+      <div data-hf-id="hf-27c6" id="glow"></div>
+    </div>
+    <div data-hf-id="hf-ai7d" id="gd-grain-clip" class="clip" data-start="0" data-duration="22.5" data-track-index="2">
+      <div data-hf-id="hf-f6d6" id="grain"></div>
+    </div>
+  </div>
+
+  <script>
+    // Audio-reactive glow (build-time modulation of an existing brand element):
+    // per-frame RMS + bass of the music bed, extracted with media-use's extract-audio-data.py,
+    // normalised, smoothed and sampled at 15 Hz. Subtle: opacity 0.40 -> ~0.70, scale +-3%.
+    var GLOW = [0.49,0.51,0.41,0.26,0.16,0.14,0.12,0.16,0.16,0.18,0.08,0.04,0.1,0.16,0.19,0.19,0.11,0.05,0.1,0.15,0.11,0.05,0.1,0.17,0.21,0.21,0.17,0.12,0.12,0.12,0.12,0.06,0.1,0.14,0.17,0.16,0.18,0.14,0.14,0.11,0.16,0.18,0.14,0.05,0.08,0.27,0.39,0.27,0.15,0.06,0.05,0.11,0.16,0.09,0.07,0.12,0.19,0.18,0.18,0.15,0.1,0.14,0.14,0.11,0.06,0.24,0.45,0.48,0.32,0.19,0.12,0.13,0.09,0.15,0.2,0.15,0.07,0.07,0.12,0.2,0.19,0.15,0.07,0.08,0.13,0.14,0.06,0.08,0.14,0.23,0.21,0.19,0.14,0.11,0.12,0.14,0.08,0.08,0.11,0.17,0.16,0.19,0.16,0.15,0.13,0.14,0.17,0.18,0.09,0.02,0.19,0.34,0.35,0.22,0.09,0.03,0.08,0.14,0.12,0.05,0.1,0.15,0.2,0.18,0.16,0.13,0.13,0.13,0.15,0.08,0.31,0.62,0.72,0.52,0.48,0.46,0.45,0.46,0.57,0.72,0.72,0.47,0.39,0.4,0.41,0.42,0.5,0.68,0.69,0.55,0.47,0.47,0.41,0.43,0.47,0.65,0.69,0.57,0.36,0.37,0.42,0.48,0.46,0.65,0.72,0.61,0.41,0.4,0.39,0.38,0.36,0.52,0.67,0.61,0.35,0.32,0.44,0.54,0.48,0.56,0.73,0.73,0.5,0.42,0.4,0.39,0.4,0.49,0.68,0.71,0.5,0.36,0.38,0.39,0.39,0.4,0.64,0.73,0.62,0.47,0.46,0.45,0.46,0.47,0.67,0.73,0.59,0.39,0.4,0.4,0.42,0.44,0.63,0.71,0.61,0.4,0.38,0.36,0.38,0.41,0.56,0.71,0.66,0.45,0.4,0.42,0.46,0.53,0.62,0.77,0.73,0.52,0.44,0.43,0.41,0.38,0.43,0.65,0.72,0.52,0.34,0.47,0.58,0.58,0.51,0.67,0.71,0.59,0.46,0.48,0.44,0.44,0.41,0.49,0.56,0.56,0.37,0.22,0.2,0.2,0.17,0.41,0.72,0.94,0.82,0.52,0.22,0.17,0.16,0.33,0.6,0.64,0.29,0.11,0.11,0.16,0.2,0.37,0.63,0.66,0.36,0.2,0.37,0.55,0.6,0.64,0.8,0.71,0.51,0.41,0.62,0.75,0.77,0.72,0.84,0.8,0.71,0.64,0.62,0.42,0.2,0.12,0.46,0.7,0.59,0.21,0.29,0.54,0.79,0.76,0.83,0.86,0.78,0.48,0.4,0.51,0.72,0.72,0.78,0.83,0.74,0.59,0.59,0.68,0.73,0.71,0.72,0.85,0.84,0.74,0.7,0.59,0.35,0.16,0.17,0.5,0.63,0.42];
+
+    var tl = gsap.timeline({ paused: true });
+    var STEP = 1 / 15;
+    GLOW.forEach(function (g, i) {
+      var next = GLOW[i + 1] === undefined ? g : GLOW[i + 1];
+      tl.fromTo(
+        "#glow",
+        { opacity: 0.4 + 0.3 * g, scale: 0.97 + 0.06 * g },
+        {
+          opacity: 0.4 + 0.3 * next,
+          scale: 0.97 + 0.06 * next,
+          duration: STEP,
+          ease: "none",
+          immediateRender: i === 0,
+        },
+        i * STEP,
+      );
+    });
+
+    // The glow follows the story: centred for the hook, behind the phone for the demo, centred again for the outro.
+    tl.fromTo("#glow", { x: 0 }, { x: 440, duration: 0.9, ease: "power2.inOut", immediateRender: false }, 4.2);
+    tl.fromTo("#glow", { x: 440 }, { x: 0, duration: 0.8, ease: "power2.inOut", immediateRender: false }, 18.9);
+
+    window.__timelines["ground"] = tl;
+  </script>
+</template>

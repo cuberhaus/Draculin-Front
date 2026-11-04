@@ -1,0 +1,4 @@
+Introducing Draculin: a chatbot plus a computer-vision tool that estimates blood volume from a photo of a pad or tampon, for sexual and reproductive health.
+Built in Flutter at BitsXLaMarató 2023, where it made the finals.
+
+Music: Sascha Ende, ende.app (CC BY 4.0)

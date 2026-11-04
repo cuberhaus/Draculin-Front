@@ -1,0 +1,8 @@
+# Local Hyperframes state and caches (contain machine-specific paths)
+composition/.hyperframes/
+composition/.thumbnails/
+composition/.waveform-cache/
+
+# Render output; the published copy lives in ../docs/
+brag.mp4
+brag.jpg
