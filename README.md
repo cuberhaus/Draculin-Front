@@ -1,3 +1,10 @@
+## Demo
+[![Draculin en 22 segundos: chatbot, DracuQuiz, DracuVision y DracuStats](docs/draculin-brag.jpg)](docs/draculin-brag.mp4)
+
+Haz clic en la imagen para ver el vídeo de 22 segundos (el vídeo está en inglés). Recorre el chatbot, el test DracuQuiz, la estimación de volumen de sangre de DracuVision y las estadísticas diarias de DracuStats. Los datos que se muestran en el vídeo son ficticios.
+
+*Música: Sascha Ende, [ende.app](https://ende.app) (CC BY 4.0).*
+
 ## Inspiración
 La inspiración para Draculin surgió de la necesidad de abordar dos aspectos cruciales en la salud menstrual: la falta de acceso a información confiable y la dificultad en el seguimiento del bienestar menstrual. Queríamos crear una herramienta que no solo educara y apoyara a las mujeres en temas de salud sexual y menstrual, sino que también proporcionara una forma innovadora y no invasiva de monitorear su salud menstrual.
 
